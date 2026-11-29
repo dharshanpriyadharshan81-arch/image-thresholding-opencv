@@ -59,16 +59,37 @@ Compare the results obtained from Global, Adaptive, and Otsu's thresholding meth
 
 ## Developed By
 
-**Name:** ____________________________
+**Name:** PRIYADHARSHAN U
 
-**Register No:** ______________________
+**Register No:** 212225220075
 
-## Output
+
+## PROGRAM
 
 ### Original Grayscale Image
 
 - The grayscale version of the input image is displayed.
 - Serves as the input for thresholding operations.
+```python
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread("Downloads/WALT.jpg")
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+plt.figure(figsize=(10, 5))
+plt.subplot(1, 2, 1)
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title("Original Image")
+plt.axis("off")
+
+plt.subplot(1, 2, 2)
+plt.imshow(gray, cmap="gray")
+plt.title("Grayscale Image")
+plt.axis("off")
+plt.show()
+```
 
 ### Global Thresholding
 
@@ -76,6 +97,115 @@ Compare the results obtained from Global, Adaptive, and Otsu's thresholding meth
 - Thresholded image is displayed.
 - A fixed threshold value is used for segmentation.
 - Pixels are classified as foreground or background.
+```python
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread("Downloads/WALT.jpg")
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# Fixed threshold: pixels above 127 become 255 (white), the rest become 0 (black)
+ret, global_thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+
+plt.figure(figsize=(10, 5))
+plt.subplot(1, 2, 1)
+plt.imshow(gray, cmap="gray")
+plt.title("Original Grayscale Image")
+plt.axis("off")
+
+plt.subplot(1, 2, 2)
+plt.imshow(global_thresh, cmap="gray")
+plt.title("Global Thresholding (T = 127)")
+plt.axis("off")
+plt.show()
+```
+### Adaptive Thresholding
+
+- Original image is displayed.
+- Adaptive Mean Thresholded image is displayed.
+- Adaptive Gaussian Thresholded image is displayed.
+- Threshold values vary across different regions of the image.
+- Suitable for images with uneven illumination.
+```python
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread("Downloads/WALT.jpg")
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# Block size (11) must be odd. C (2) is subtracted from the local mean.
+adaptive_mean = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_MEAN_C,
+                                      cv2.THRESH_BINARY, 11, 2)
+
+adaptive_gaussian = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                                          cv2.THRESH_BINARY, 11, 2)
+
+plt.figure(figsize=(15, 5))
+plt.subplot(1, 3, 1)
+plt.imshow(gray, cmap="gray")
+plt.title("Original Grayscale Image")
+plt.axis("off")
+
+plt.subplot(1, 3, 2)
+plt.imshow(adaptive_mean, cmap="gray")
+plt.title("Adaptive Mean Thresholding")
+plt.axis("off")
+
+plt.subplot(1, 3, 3)
+plt.imshow(adaptive_gaussian, cmap="gray")
+plt.title("Adaptive Gaussian Thresholding")
+plt.axis("off")
+plt.show()
+```
+### Otsu's Thresholding
+
+- Original image is displayed.
+- Otsu segmented image is displayed.
+- Optimal threshold value is calculated automatically.
+- Produces improved segmentation for bimodal histograms.
+```python
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread("Downloads/WALT.jpg")
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# Threshold value is ignored (0); Otsu's method calculates the best one automatically
+otsu_value, otsu_thresh = cv2.threshold(gray, 0, 255,
+                                        cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+print("Optimal threshold value found by Otsu:", otsu_value)
+
+plt.figure(figsize=(10, 5))
+plt.subplot(1, 2, 1)
+plt.imshow(gray, cmap="gray")
+plt.title("Original Grayscale Image")
+plt.axis("off")
+
+plt.subplot(1, 2, 2)
+plt.imshow(otsu_thresh, cmap="gray")
+plt.title(f"Otsu's Thresholding (T = {otsu_value:.0f})")
+plt.axis("off")
+plt.show()
+```
+
+## Output
+
+### Original Grayscale Image
+
+- The grayscale version of the input image is displayed.
+- Serves as the input for thresholding operations.
+<img width="760" height="426" alt="download" src="https://github.com/user-attachments/assets/50ec14eb-36f6-4df1-abad-bbf7e026fe6b" />
+
+### Global Thresholding
+
+- Original image is displayed.
+- Thresholded image is displayed.
+- A fixed threshold value is used for segmentation.
+- Pixels are classified as foreground or background.
+<img width="760" height="426" alt="download" src="https://github.com/user-attachments/assets/da45c3c2-b6e9-463a-a5ad-71b5a45e23fe" />
 
 ### Adaptive Thresholding
 
@@ -84,6 +214,7 @@ Compare the results obtained from Global, Adaptive, and Otsu's thresholding meth
 - Adaptive Gaussian Thresholded image is displayed.
 - Threshold values vary across different regions of the image.
 - Suitable for images with uneven illumination.
+<img width="1158" height="426" alt="download" src="https://github.com/user-attachments/assets/efb1f333-b424-4255-8280-f592212e0b72" />
 
 ### Otsu's Thresholding
 
@@ -91,6 +222,7 @@ Compare the results obtained from Global, Adaptive, and Otsu's thresholding meth
 - Otsu segmented image is displayed.
 - Optimal threshold value is calculated automatically.
 - Produces improved segmentation for bimodal histograms.
+<img width="760" height="426" alt="download" src="https://github.com/user-attachments/assets/a0c26406-8b93-4898-b622-b7b5f9a180fd" />
 
 
 ## Result
